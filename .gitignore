@@ -1,0 +1,71 @@
+# Build and install trees
+out/
+build/
+[Bb]in/
+[Oo]bj/
+cmake-build-*/
+
+# IDE and editor metadata
+.vs/
+.vscode/
+.idea/
+.cache/
+CMakeUserPresets.json
+CMakeSettings.json
+CMakeLists.txt.user*
+*.swp
+*.swo
+*~
+
+# Generated CMake and tooling artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+DartConfiguration.tcl
+Testing/
+install_manifest.txt
+compile_commands.json
+[Mm]akefile
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Documentation output (Doxygen builds inside out/ or build/)
+/build-docs/
+*Doxygen/
+
+# Compiled binaries and debug symbols
+*.d
+*.o
+*.obj
+*.lo
+*.slo
+*.gch
+*.pch
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.a
+*.la
+*.lai
+*.exp
+*.ilk
+*.pdb
+*.ipdb
+*.iobj
+*.exe
+*.out
+*.app
+
+# tex
+*.aux
+*.log
+*.synctex.gz
+*.toc
+
+# Python bytecode (tools/qmake-migration-kit)
+__pycache__/
+*.py[cod]
