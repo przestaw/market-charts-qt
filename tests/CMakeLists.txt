@@ -1,4 +1,12 @@
 # ==== UNIT & INTEGRATION TESTS ====
+add_executable(nbp_prices_tests nbp_prices_tests.cpp)
+cpp_template_configure_target(nbp_prices_tests FOLDER "Tests")
+target_link_libraries(nbp_prices_tests PRIVATE market_data)
+if(MSVC)
+  target_compile_options(nbp_prices_tests PRIVATE /utf-8)
+endif()
+add_test(NAME nbp.prices COMMAND nbp_prices_tests)
+
 # NOTE: Supports `GTest` automatically when installed (e.g. via vcpkg or system
 # packages), and falls back to a lightweight built-in C++20 assertion runner so
 # `ctest` works out of the box on any C++20 compiler with zero external setup.

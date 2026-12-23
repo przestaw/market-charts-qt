@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QWidget" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Market Charts</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget { background: #101010; color: #dfdfdf; font-size: 14px; }
+QLabel#price { font-size: 24px; font-weight: bold; }
+QComboBox, QPushButton { border: 1px solid #966917; border-radius: 5px; padding: 7px 18px; }
+QComboBox { padding-left: 9px; min-width: 60px; }
+QPushButton:hover { border-color: #ffb000; }
+QPushButton:disabled { color: #888; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout" stretch="0,1,0">
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>16</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>16</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="header">
+     <item>
+      <widget class="QLabel" name="price">
+       <property name="textFormat"><enum>Qt::PlainText</enum></property>
+       <property name="text"><string>Market Charts</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0">
+        <size><width>0</width><height>0</height></size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QComboBox" name="range">
+       <property name="accessibleName"><string>Zakres</string></property>
+       <property name="toolTip"><string>Zakres historii</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="currency">
+       <property name="accessibleName"><string>Waluta</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="unit">
+       <property name="accessibleName"><string>Jednostka</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="refresh">
+       <property name="text"><string>Odśwież</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QChartView" name="chartView"/>
+   </item>
+   <item>
+    <widget class="QLabel" name="status">
+     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+     <property name="text"><string/></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QChartView</class>
+   <extends>QGraphicsView</extends>
+   <header>QtCharts/QChartView</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

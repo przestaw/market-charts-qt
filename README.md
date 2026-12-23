@@ -1,4 +1,31 @@
-# C++20 CMake Project Template
+# Market Charts Qt
+
+The C++23 desktop app plots daily NBP gold prices in PLN per gram. It uses Qt 6.4+
+Widgets, Charts and Network. CMake downloads fkYAML 0.5.0 at configure time.
+On Ubuntu, install `qt6-base-dev qt6-charts-dev` alongside CMake, GCC and Ninja.
+
+```sh
+cmake --preset linux-gcc-x64-debug-tests
+cmake --build out/build/linux-gcc-x64-debug-tests --target market-charts-qt
+out/build/linux-gcc-x64-debug-tests/apps/market-charts-qt
+```
+
+Edit [the window layout](apps/mainwindow.ui) in Qt Designer. CMake runs `uic` during the build.
+Set startup defaults in `market-charts.yaml` next to the executable. Both `source: nbp`
+and `instrument: gold` are required. NBP is currently the only built-in source.
+Use the toolbar to select the calendar range (1W to MAX), PLN/EUR/USD
+and 1 g, 10 g, 100 g or one troy ounce.
+Conversions use the NBP mid rate on or before each date (up to seven days earlier).
+**Odśwież** clears the in-memory quotes and fetches the selected range again.
+
+The `market_data` library does not depend on Qt Widgets or Qt Charts. The
+[price source](apps/price_source.hpp) lists supported currencies and units and returns
+prices by date. The [window](apps/mainwindow.cpp) converts them to chart points.
+
+No prices ship with the application. The following documentation covers the
+[original template](https://github.com/przestaw/Cpp_CMake_template), not the GUI.
+
+## C++20 CMake Project Template
 
 **English** | [Polski](README.pl.md)
 
